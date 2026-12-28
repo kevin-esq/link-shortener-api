@@ -22,7 +22,7 @@ namespace LinkShortener.Tests.UnitTests.Controllers
                 false);
 
             mockCommandMediator
-                .Setup(m => m.SendAsync(It.IsAny<RegisterUserCommand>(), It.IsAny<CancellationToken>()))
+                .Setup(m => m.SendAsync(It.IsAny<RegisterUserCommand>(), It.IsAny<CommandMediationSettings>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(expectedResponse);
 
             var controller = new AuthController(mockCommandMediator.Object);
@@ -36,7 +36,7 @@ namespace LinkShortener.Tests.UnitTests.Controllers
 
             // Assert
             Assert.IsType<OkObjectResult>(result);
-            mockCommandMediator.Verify(m => m.SendAsync(It.IsAny<RegisterUserCommand>(), It.IsAny<CancellationToken>()), Times.Once);
+            mockCommandMediator.Verify(m => m.SendAsync(It.IsAny<RegisterUserCommand>(), It.IsAny<CommandMediationSettings>(), It.IsAny<CancellationToken>()), Times.Once);
         }
 
         [Fact]
@@ -52,7 +52,7 @@ namespace LinkShortener.Tests.UnitTests.Controllers
                 "mock_refresh_token");
 
             mockCommandMediator
-                .Setup(m => m.SendAsync(It.IsAny<LoginUserCommand>(), It.IsAny<CancellationToken>()))
+                .Setup(m => m.SendAsync(It.IsAny<LoginUserCommand>(), It.IsAny<CommandMediationSettings>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(expectedResponse);
 
             var controller = new AuthController(mockCommandMediator.Object);
@@ -65,7 +65,7 @@ namespace LinkShortener.Tests.UnitTests.Controllers
 
             // Assert
             Assert.IsType<OkObjectResult>(result);
-            mockCommandMediator.Verify(m => m.SendAsync(It.IsAny<LoginUserCommand>(), It.IsAny<CancellationToken>()), Times.Once);
+            mockCommandMediator.Verify(m => m.SendAsync(It.IsAny<LoginUserCommand>(), It.IsAny<CommandMediationSettings>(), It.IsAny<CancellationToken>()), Times.Once);
         }
 
         [Fact]
@@ -81,7 +81,7 @@ namespace LinkShortener.Tests.UnitTests.Controllers
                 "new_refresh_token");
 
             mockCommandMediator
-                .Setup(m => m.SendAsync(It.IsAny<RefreshTokenCommand>(), It.IsAny<CancellationToken>()))
+                .Setup(m => m.SendAsync(It.IsAny<RefreshTokenCommand>(), It.IsAny<CommandMediationSettings>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(expectedResponse);
 
             var controller = new AuthController(mockCommandMediator.Object);
@@ -92,7 +92,7 @@ namespace LinkShortener.Tests.UnitTests.Controllers
 
             // Assert
             Assert.IsType<OkObjectResult>(result);
-            mockCommandMediator.Verify(m => m.SendAsync(It.IsAny<RefreshTokenCommand>(), It.IsAny<CancellationToken>()), Times.Once);
+            mockCommandMediator.Verify(m => m.SendAsync(It.IsAny<RefreshTokenCommand>(), It.IsAny<CommandMediationSettings>(), It.IsAny<CancellationToken>()), Times.Once);
         }
 
         [Fact]
@@ -101,7 +101,7 @@ namespace LinkShortener.Tests.UnitTests.Controllers
             // Arrange
             var mockCommandMediator = new Mock<ICommandMediator>();
             mockCommandMediator
-                .Setup(m => m.SendAsync(It.IsAny<VerifyEmailCodeCommand>(), It.IsAny<CancellationToken>()))
+                .Setup(m => m.SendAsync(It.IsAny<VerifyEmailCodeCommand>(), It.IsAny<CommandMediationSettings>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(true);
 
             var controller = new AuthController(mockCommandMediator.Object);
@@ -120,7 +120,7 @@ namespace LinkShortener.Tests.UnitTests.Controllers
             // Arrange
             var mockCommandMediator = new Mock<ICommandMediator>();
             mockCommandMediator
-                .Setup(m => m.SendAsync(It.IsAny<VerifyEmailCodeCommand>(), It.IsAny<CancellationToken>()))
+                .Setup(m => m.SendAsync(It.IsAny<VerifyEmailCodeCommand>(), It.IsAny<CommandMediationSettings>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(false);
 
             var controller = new AuthController(mockCommandMediator.Object);

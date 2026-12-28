@@ -30,7 +30,7 @@ namespace LinkShortener.Tests.UnitTests.Controllers
                 ShortUrl = "https://localhost:7205/s/ABC1234"
             };
 
-            mockCommandMediator.Setup(m => m.SendAsync(It.IsAny<ShortenUrlCommand>(), It.IsAny<CancellationToken>()))
+            mockCommandMediator.Setup(m => m.SendAsync(It.IsAny<ShortenUrlCommand>(), It.IsAny<CommandMediationSettings>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(expectedResponse);
 
             var mockClickEventService = new Mock<IClickEventService>();
@@ -56,7 +56,7 @@ namespace LinkShortener.Tests.UnitTests.Controllers
 
             // Assert
             Assert.IsType<OkObjectResult>(result);
-            mockCommandMediator.Verify(m => m.SendAsync(It.IsAny<ShortenUrlCommand>(), It.IsAny<CancellationToken>()), Times.Once);
+            mockCommandMediator.Verify(m => m.SendAsync(It.IsAny<ShortenUrlCommand>(), It.IsAny<CommandMediationSettings>(), It.IsAny<CancellationToken>()), Times.Once);
         }
 
         [Fact]
@@ -92,11 +92,11 @@ namespace LinkShortener.Tests.UnitTests.Controllers
                 CreatedAt = DateTime.UtcNow
             };
 
-            mockQueryMediator.Setup(m => m.QueryAsync(It.IsAny<GetPublicUrlInfoQuery>(), It.IsAny<CancellationToken>()))
+            mockQueryMediator.Setup(m => m.QueryAsync(It.IsAny<GetPublicUrlInfoQuery>(), It.IsAny<QueryMediationSettings>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
             mockCommandMediator
-                .Setup(m => m.SendAsync(It.IsAny<RegisterLinkAccessCommand>(), It.IsAny<CancellationToken>()))
+                .Setup(m => m.SendAsync(It.IsAny<RegisterLinkAccessCommand>(), It.IsAny<CommandMediationSettings>(), It.IsAny<CancellationToken>()))
                 .Returns(Task.CompletedTask);
 
             var mockClickEventService = new Mock<IClickEventService>();
@@ -122,7 +122,7 @@ namespace LinkShortener.Tests.UnitTests.Controllers
             var mockQueryMediator = new Mock<IQueryMediator>();
             var mockUrlRepository = new Mock<IUrlRepository>();
 
-            mockQueryMediator.Setup(m => m.QueryAsync(It.IsAny<GetPublicUrlInfoQuery>(), It.IsAny<CancellationToken>()))
+            mockQueryMediator.Setup(m => m.QueryAsync(It.IsAny<GetPublicUrlInfoQuery>(), It.IsAny<QueryMediationSettings>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync((GetUrlInfoResponse?)null);
 
             var mockClickEventService = new Mock<IClickEventService>();
@@ -155,7 +155,7 @@ namespace LinkShortener.Tests.UnitTests.Controllers
                 CreatedAt = DateTime.UtcNow
             };
 
-            mockQueryMediator.Setup(m => m.QueryAsync(It.IsAny<GetPrivateUrlInfoQuery>(), It.IsAny<CancellationToken>()))
+            mockQueryMediator.Setup(m => m.QueryAsync(It.IsAny<GetPrivateUrlInfoQuery>(), It.IsAny<QueryMediationSettings>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
             var mockClickEventService = new Mock<IClickEventService>();
@@ -189,7 +189,7 @@ namespace LinkShortener.Tests.UnitTests.Controllers
             var mockUrlRepository = new Mock<IUrlRepository>();
             var userId = Guid.NewGuid();
 
-            mockQueryMediator.Setup(m => m.QueryAsync(It.IsAny<GetPrivateUrlInfoQuery>(), It.IsAny<CancellationToken>()))
+            mockQueryMediator.Setup(m => m.QueryAsync(It.IsAny<GetPrivateUrlInfoQuery>(), It.IsAny<QueryMediationSettings>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync((GetUrlInfoResponse?)null);
 
             var mockClickEventService = new Mock<IClickEventService>();
@@ -240,7 +240,7 @@ namespace LinkShortener.Tests.UnitTests.Controllers
                 20,
                 1);
 
-            mockQueryMediator.Setup(m => m.QueryAsync(It.IsAny<GetUserLinksQuery>(), It.IsAny<CancellationToken>()))
+            mockQueryMediator.Setup(m => m.QueryAsync(It.IsAny<GetUserLinksQuery>(), It.IsAny<QueryMediationSettings>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
             var controller = new UrlController(mockUrlRepository.Object, mockCommandMediator.Object, mockQueryMediator.Object, mockClickEventService.Object);
@@ -274,7 +274,7 @@ namespace LinkShortener.Tests.UnitTests.Controllers
             var mockClickEventService = new Mock<IClickEventService>();
             var userId = Guid.NewGuid();
 
-            mockCommandMediator.Setup(m => m.SendAsync(It.IsAny<DeleteLinkCommand>(), It.IsAny<CancellationToken>()))
+            mockCommandMediator.Setup(m => m.SendAsync(It.IsAny<DeleteLinkCommand>(), It.IsAny<CommandMediationSettings>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(true);
 
             var controller = new UrlController(mockUrlRepository.Object, mockCommandMediator.Object, mockQueryMediator.Object, mockClickEventService.Object);
@@ -295,7 +295,7 @@ namespace LinkShortener.Tests.UnitTests.Controllers
 
             Assert.IsType<NoContentResult>(result);
             mockCommandMediator.Verify(m => m.SendAsync(It.Is<DeleteLinkCommand>(cmd => cmd.Code == "ABC123" && cmd.UserId == userId),
-                It.IsAny<CancellationToken>()), Times.Once);
+                It.IsAny<CommandMediationSettings>(), It.IsAny<CancellationToken>()), Times.Once);
         }
 
         [Fact]
@@ -307,7 +307,7 @@ namespace LinkShortener.Tests.UnitTests.Controllers
             var mockClickEventService = new Mock<IClickEventService>();
             var userId = Guid.NewGuid();
 
-            mockCommandMediator.Setup(m => m.SendAsync(It.IsAny<DeleteLinkCommand>(), It.IsAny<CancellationToken>()))
+            mockCommandMediator.Setup(m => m.SendAsync(It.IsAny<DeleteLinkCommand>(), It.IsAny<CommandMediationSettings>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(false);
 
             var controller = new UrlController(mockUrlRepository.Object, mockCommandMediator.Object, mockQueryMediator.Object, mockClickEventService.Object);
@@ -350,7 +350,7 @@ namespace LinkShortener.Tests.UnitTests.Controllers
                 new List<BrowserClicksDto> { new BrowserClicksDto("Chrome", 80, 80.0) },
                 new List<RefererClicksDto>());
 
-            mockQueryMediator.Setup(m => m.QueryAsync(It.IsAny<GetLinkStatsQuery>(), It.IsAny<CancellationToken>()))
+            mockQueryMediator.Setup(m => m.QueryAsync(It.IsAny<GetLinkStatsQuery>(), It.IsAny<QueryMediationSettings>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
             var controller = new UrlController(mockUrlRepository.Object, mockCommandMediator.Object, mockQueryMediator.Object, mockClickEventService.Object);
@@ -385,7 +385,7 @@ namespace LinkShortener.Tests.UnitTests.Controllers
             var mockClickEventService = new Mock<IClickEventService>();
             var userId = Guid.NewGuid();
 
-            mockQueryMediator.Setup(m => m.QueryAsync(It.IsAny<GetLinkStatsQuery>(), It.IsAny<CancellationToken>()))
+            mockQueryMediator.Setup(m => m.QueryAsync(It.IsAny<GetLinkStatsQuery>(), It.IsAny<QueryMediationSettings>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync((LinkStatsResponse?)null);
 
             var controller = new UrlController(mockUrlRepository.Object, mockCommandMediator.Object, mockQueryMediator.Object, mockClickEventService.Object);
